@@ -9,6 +9,78 @@ interface TeamSectionProps {
   candidatos: Candidato[];
 }
 
+// Recorta el espacio transparente alrededor de la foto para que todas
+// ocupen el cuadro con la misma proporción, sin importar el encuadre original.
+const trimCache = new Map<string, string>();
+
+async function trimTransparent(src: string): Promise<string> {
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.src = src;
+  await img.decode();
+  const w = img.naturalWidth;
+  const h = img.naturalHeight;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) return src;
+  ctx.drawImage(img, 0, 0);
+  const data = ctx.getImageData(0, 0, w, h).data;
+  let minX = w, minY = h, maxX = -1, maxY = -1;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (data[(y * w + x) * 4 + 3] > 24) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX < 0 || (minX === 0 && minY === 0 && maxX === w - 1 && maxY === h - 1)) return src;
+  const cw = maxX - minX + 1;
+  const ch = maxY - minY + 1;
+  const out = document.createElement("canvas");
+  out.width = cw;
+  out.height = ch;
+  out.getContext("2d")!.drawImage(canvas, minX, minY, cw, ch, 0, 0, cw, ch);
+  return out.toDataURL("image/png");
+}
+
+function TrimmedPhoto({ src, alt }: { src: string; alt: string }) {
+  const [url, setUrl] = useState(trimCache.get(src) ?? src);
+
+  useEffect(() => {
+    const cached = trimCache.get(src);
+    if (cached) {
+      setUrl(cached);
+      return;
+    }
+    let cancelled = false;
+    trimTransparent(src)
+      .then((result) => {
+        trimCache.set(src, result);
+        if (!cancelled) setUrl(result);
+      })
+      .catch(() => {
+        if (!cancelled) setUrl(src);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [src]);
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={url}
+      alt={alt}
+      className="absolute inset-0 w-full h-full object-contain object-bottom px-1 pt-1 drop-shadow-[0_8px_16px_rgba(0,0,0,0.6)]"
+    />
+  );
+}
+
 export default function TeamSection({ candidatos: candidatosRaw }: TeamSectionProps) {
   // El presidente (cargo "Presidente", no "Vicepresidente") siempre va primero
   const candidatos = useMemo(() => {
@@ -167,12 +239,7 @@ export default function TeamSection({ candidatos: candidatosRaw }: TeamSectionPr
                     {/* Photo */}
                     <div className="relative flex-1 overflow-hidden min-h-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(234,179,8,0.22)_0%,rgba(220,38,38,0.10)_45%,#0d0d0f_80%)]">
                       {candidato.foto_url ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={candidato.foto_url}
-                          alt={candidato.nombre}
-                          className="absolute inset-0 w-full h-full object-contain p-2 drop-shadow-[0_8px_16px_rgba(0,0,0,0.6)] transition-transform duration-500"
-                        />
+                        <TrimmedPhoto src={candidato.foto_url} alt={candidato.nombre} />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">
                           <div className="w-24 h-24 rounded-full bg-gradient-to-br from-gold/20 to-crimson/20 flex items-center justify-center">

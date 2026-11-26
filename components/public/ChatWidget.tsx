@@ -16,7 +16,7 @@ interface Msg {
 const WELCOME: Msg = {
   role: "assistant",
   content:
-    "¡Hola! Soy el asistente virtual de AVANZA SISTEMAS PRO – Lista 1. Puedo contarte sobre nuestros candidatos, propuestas, eventos y cómo votar el 4 de diciembre. ¿En qué te ayudo?",
+    "¡Hola! Soy el asistente virtual de AVANZA SISTEMAS PRO – Lista 1. Puedo contarte sobre nuestros candidatos, propuestas, eventos y cómo votar el 11 de diciembre. ¿En qué te ayudo?",
 };
 
 const SUGGESTIONS = [

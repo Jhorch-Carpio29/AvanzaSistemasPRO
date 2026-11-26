@@ -4,7 +4,7 @@ import { Vote, Search, PenLine, CalendarCheck, CheckCircle2, IdCard } from "luci
 const steps = [
   {
     icon: CalendarCheck,
-    title: "Acude el 4 de diciembre",
+    title: "Acude el 11 de diciembre",
     text: "Participa en las elecciones de nuestra escuela profesional. Tu voto cuenta.",
     color: "text-gold border-gold/40 bg-gold/10",
   },
@@ -101,7 +101,7 @@ export default function HowToVote() {
 
             <p className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-text-primary">
               <CheckCircle2 className="w-4 h-4 text-gold" />
-              Este 4 de diciembre, marca Lista 1
+              Este 11 de diciembre, marca Lista 1
             </p>
           </div>
         </div>

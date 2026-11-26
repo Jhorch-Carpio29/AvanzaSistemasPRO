@@ -74,7 +74,7 @@ export default function HeroSection({ config }: HeroSectionProps) {
         >
           <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gold/50 bg-gold/10 text-gold text-xs sm:text-sm font-bold uppercase tracking-[0.15em] shadow-[0_0_20px_rgba(234,179,8,0.2)]">
             <CalendarCheck className="w-4 h-4" />
-            Este 4 de diciembre marca así
+            Este 11 de diciembre marca así
           </div>
           <div className="flex items-start justify-center gap-4 sm:gap-6">
             <div className="flex flex-col items-center gap-2">

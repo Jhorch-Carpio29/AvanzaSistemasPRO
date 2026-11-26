@@ -13,8 +13,6 @@ import {
   Search,
   Lightbulb,
   CheckCircle,
-  FileText,
-  CheckCircle2,
 } from "lucide-react";
 import type { Propuesta, CategoriaPropuesta } from "@/lib/types";
 
@@ -147,9 +145,6 @@ export default function ProposalsSection({ propuestas, categorias }: ProposalsSe
                       {/* Justification */}
                       {propuesta.justificacion && (
                         <div className="mb-5">
-                          <h4 className="text-[#06B6D4] font-semibold text-sm uppercase tracking-wider mb-2 flex items-center gap-2">
-                            <FileText className="w-4 h-4" /> Justificación
-                          </h4>
                           <p className="text-zinc-100 text-sm leading-relaxed">
                             {propuesta.justificacion}
                           </p>
@@ -159,9 +154,6 @@ export default function ProposalsSection({ propuestas, categorias }: ProposalsSe
                       {/* Objectives */}
                       {propuesta.objetivos && propuesta.objetivos.length > 0 && (
                         <div className="mb-4">
-                          <h4 className="text-red-500 font-semibold text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
-                            <CheckCircle2 className="w-4 h-4" /> Objetivos
-                          </h4>
                           <ul className="space-y-2">
                             {propuesta.objetivos.map((obj, i) => (
                               <li key={i} className="flex items-start gap-2">

@@ -12,7 +12,7 @@ const navLinks = [
   { label: "Equipo", href: "#equipo", icon: Users, hint: "Candidatos" },
   { label: "Propuestas", href: "#propuestas", icon: FileText, hint: "Plan de gobierno" },
   { label: "Eventos", href: "#eventos", icon: Calendar, hint: "Cronograma" },
-  { label: "Cómo votar", href: "#como-votar", icon: Vote, hint: "4 de diciembre" },
+  { label: "Cómo votar", href: "#como-votar", icon: Vote, hint: "11 de diciembre" },
   { label: "Sugerencias", href: "#sugerencias", icon: Inbox, hint: "Buzón estudiantil" },
 ];
 
